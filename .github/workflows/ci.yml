@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.31.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync Python backend dependencies
+        run: uv sync --project backend --frozen
+
+      - name: JS lint, typecheck, test, build
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+      - name: Python lint, format, typecheck, test
+        run: |
+          uv run --directory backend --no-sync ruff check .
+          uv run --directory backend --no-sync ruff format --check .
+          uv run --directory backend --no-sync mypy app
+          uv run --directory backend --no-sync pytest

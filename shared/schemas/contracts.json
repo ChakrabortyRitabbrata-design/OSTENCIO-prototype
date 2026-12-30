@@ -1,0 +1,76 @@
+{
+  "protocolVersion": 1,
+  "appVersion": "0.1.0",
+  "api": {
+    "bindHost": "127.0.0.1",
+    "healthPath": "/api/health"
+  },
+  "ws": {
+    "eventsPath": "/ws/events",
+    "hostPath": "/ws/host",
+    "authType": "auth",
+    "eventTypes": [
+      "state.changed",
+      "library.changed",
+      "import.progress",
+      "monitors.changed",
+      "error"
+    ],
+    "hostServerTypes": [
+      "player.load",
+      "player.show",
+      "player.pause",
+      "player.resume",
+      "player.audio",
+      "player.scaling",
+      "player.destroy"
+    ],
+    "hostClientTypes": ["player.ready", "player.ack", "player.failed", "player.crashed"]
+  },
+  "pipe": {
+    "maxMessageBytes": 65536,
+    "requests": [
+      "hello",
+      "get_layout",
+      "list_monitors",
+      "attach",
+      "reposition",
+      "detach",
+      "restore_desktop"
+    ],
+    "events": [
+      "explorer_restarted",
+      "display_changed",
+      "fullscreen_changed",
+      "session_locked",
+      "session_unlocked",
+      "resumed"
+    ]
+  },
+  "errorCodes": {
+    "UNAUTHORIZED": 401,
+    "NOT_FOUND": 404,
+    "DUPLICATE_WALLPAPER": 409,
+    "FILE_MISSING": 409,
+    "FILE_TOO_LARGE": 413,
+    "UNSUPPORTED_TYPE": 422,
+    "UNSUPPORTED_CODEC": 422,
+    "VALIDATION_ERROR": 422,
+    "DESKTOP_UNAVAILABLE": 503,
+    "PLAYER_UNAVAILABLE": 503
+  },
+  "wallpaperTypes": ["video", "image", "gif", "web"],
+  "scalingModes": ["fit", "fill", "stretch", "center"],
+  "playbackStates": ["stopped", "loading", "playing", "paused", "error"],
+  "pauseReasons": ["user", "fullscreen", "locked", "battery"],
+  "settingsDefaults": {
+    "theme": "system",
+    "start_with_windows": false,
+    "close_to_tray": true,
+    "restore_last": true,
+    "volume": 50,
+    "muted": true,
+    "default_scaling": "fill",
+    "pause_on_fullscreen": false
+  }
+}

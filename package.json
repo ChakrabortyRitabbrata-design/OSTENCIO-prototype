@@ -1,0 +1,26 @@
+{
+  "name": "ostencio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OSTENCIO Windows live-wallpaper desktop app.",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm --filter @ostencio/shared build && pnpm --filter @ostencio/desktop build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --filter @ostencio/shared build && pnpm --filter @ostencio/desktop typecheck",
+    "test": "pnpm --filter @ostencio/shared build && pnpm --filter @ostencio/desktop test",
+    "e2e": "pnpm build && pnpm --filter @ostencio/desktop e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.1",
+    "eslint": "^9.25.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.31.0"
+  }
+}

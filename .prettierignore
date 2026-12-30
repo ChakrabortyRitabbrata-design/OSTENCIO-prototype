@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-electron
+backend
+native
+pnpm-lock.yaml
+Docs
+PLAN.md
+README.md
+AGENTS.md
+skills.md
+coverage
+playwright-report
+test-results

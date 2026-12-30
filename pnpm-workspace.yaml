@@ -1,0 +1,6 @@
+packages:
+  - 'apps/*'
+  - 'shared'
+allowBuilds:
+  electron: true
+  esbuild: true
